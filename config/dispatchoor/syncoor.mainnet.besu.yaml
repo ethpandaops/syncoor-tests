@@ -190,3 +190,35 @@
           }
         }
       }
+
+- id: sync-test-mainnet-besu-ethlambda
+  name: Sync Test (Mainnet) - besu/ethlambda
+  owner: ethpandaops
+  repo: syncoor-tests
+  workflow_id: syncoor.yaml
+  ref: master
+  labels:
+    network: mainnet
+    el-client: besu
+    cl-client: ethlambda
+  inputs:
+    runs-on: '{"group": "synctest", "labels": "Disk4TB"}'
+    el-client: '"besu"'
+    cl-client: '"ethlambda"'
+    config: >-
+      {
+        "network": "mainnet",
+        "consensus": {
+          "syncType": "checkpoint",
+          "nodeType": "fullnode",
+          "checkpointSyncURL": "https://mainnet-checkpoint-sync.attestant.io",
+          "images": {
+            "ethlambda": "ghcr.io/lambdaclass/ethlambda:latest"
+          }
+        },
+        "execution": {
+          "images": {
+            "besu": "hyperledger/besu:latest"
+          }
+        }
+      }

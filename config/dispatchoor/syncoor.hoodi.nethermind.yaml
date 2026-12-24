@@ -178,3 +178,33 @@
           }
         }
       }
+
+- id: sync-test-hoodi-nethermind-ethlambda
+  name: Sync Test (Hoodi) - nethermind/ethlambda
+  owner: ethpandaops
+  repo: syncoor-tests
+  workflow_id: syncoor.yaml
+  ref: master
+  labels:
+    network: hoodi
+    el-client: nethermind
+    cl-client: ethlambda
+  inputs:
+    el-client: '"nethermind"'
+    cl-client: '"ethlambda"'
+    config: >-
+      {
+        "network": "hoodi",
+        "consensus": {
+          "syncType": "checkpoint",
+          "nodeType": "fullnode",
+          "images": {
+            "ethlambda": "ghcr.io/lambdaclass/ethlambda:latest"
+          }
+        },
+        "execution": {
+          "images": {
+            "nethermind": "nethermind/nethermind:latest"
+          }
+        }
+      }

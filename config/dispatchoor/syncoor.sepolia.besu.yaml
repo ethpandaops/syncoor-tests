@@ -178,3 +178,33 @@
           }
         }
       }
+
+- id: sync-test-sepolia-besu-ethlambda
+  name: Sync Test (Sepolia) - besu/ethlambda
+  owner: ethpandaops
+  repo: syncoor-tests
+  workflow_id: syncoor.yaml
+  ref: master
+  labels:
+    network: sepolia
+    el-client: besu
+    cl-client: ethlambda
+  inputs:
+    el-client: '"besu"'
+    cl-client: '"ethlambda"'
+    config: >-
+      {
+        "network": "sepolia",
+        "consensus": {
+          "syncType": "checkpoint",
+          "nodeType": "fullnode",
+          "images": {
+            "ethlambda": "ghcr.io/lambdaclass/ethlambda:latest"
+          }
+        },
+        "execution": {
+          "images": {
+            "besu": "hyperledger/besu:latest"
+          }
+        }
+      }

@@ -13,9 +13,9 @@ EL_CLIENTS=("besu" "erigon" "ethrex" "geth" "nethermind" "reth")
 
 # Consensus Layer clients per network
 declare -A NETWORK_CL_CLIENTS
-NETWORK_CL_CLIENTS["hoodi"]="lighthouse teku prysm nimbus lodestar grandine"
-NETWORK_CL_CLIENTS["sepolia"]="lighthouse teku prysm nimbus lodestar grandine"
-NETWORK_CL_CLIENTS["mainnet"]="lighthouse teku prysm nimbus lodestar grandine"
+NETWORK_CL_CLIENTS["hoodi"]="lighthouse teku prysm nimbus lodestar grandine ethlambda"
+NETWORK_CL_CLIENTS["sepolia"]="lighthouse teku prysm nimbus lodestar grandine ethlambda"
+NETWORK_CL_CLIENTS["mainnet"]="lighthouse teku prysm nimbus lodestar grandine ethlambda"
 
 # EL client container images
 declare -A EL_IMAGES
@@ -35,6 +35,7 @@ CL_IMAGES["prysm"]="gcr.io/offchainlabs/prysm/beacon-chain:stable"
 CL_IMAGES["nimbus"]="statusim/nimbus-eth2:multiarch-latest"
 CL_IMAGES["lodestar"]="chainsafe/lodestar:latest"
 CL_IMAGES["grandine"]="sifrai/grandine:stable"
+CL_IMAGES["ethlambda"]="ghcr.io/lambdaclass/ethlambda:latest"
 
 # Mainnet checkpoint sync URL
 MAINNET_CHECKPOINT_URL="https://mainnet-checkpoint-sync.attestant.io"

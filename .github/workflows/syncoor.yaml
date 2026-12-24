@@ -9,9 +9,9 @@ on:
         default: '"geth","reth","nethermind","besu","erigon","ethrex"'
         type: string
       cl-client:
-        description: 'Comma-separated list of consensus layer clients (lighthouse,teku,prysm,nimbus,lodestar,grandine)'
+        description: 'Comma-separated list of consensus layer clients (lighthouse,teku,prysm,nimbus,lodestar,grandine,ethlambda)'
         required: false
-        default: '"lighthouse","teku","prysm","nimbus","lodestar","grandine"'
+        default: '"lighthouse","teku","prysm","nimbus","lodestar","grandine","ethlambda"'
         type: string
       run-timeout-minutes:
         description: 'Ignored, timeouts are read from config/timeouts.json'
@@ -56,7 +56,8 @@ on:
                 "prysm": "gcr.io/offchainlabs/prysm/beacon-chain:v6.1.1",
                 "nimbus": "statusim/nimbus-eth2:multiarch-v25.9.2",
                 "lodestar": "chainsafe/lodestar:v1.35.0-rc.1",
-                "grandine": "sifrai/grandine:2.0.0.rc0"
+                "grandine": "sifrai/grandine:2.0.0.rc0",
+                "ethlambda": "ghcr.io/lambdaclass/ethlambda:2.0.1"
               },
               "syncType": "checkpoint",
               "nodeType": "fullnode",
@@ -120,7 +121,8 @@ jobs:
               "prysm",
               "nimbus",
               "lodestar",
-              "grandine"
+              "grandine",
+              "ethlambda"
           '))}}
         cl-nodetype: >-
           ${{

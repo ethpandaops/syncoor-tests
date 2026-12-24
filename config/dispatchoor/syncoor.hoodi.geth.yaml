@@ -178,3 +178,33 @@
           }
         }
       }
+
+- id: sync-test-hoodi-geth-ethlambda
+  name: Sync Test (Hoodi) - geth/ethlambda
+  owner: ethpandaops
+  repo: syncoor-tests
+  workflow_id: syncoor.yaml
+  ref: master
+  labels:
+    network: hoodi
+    el-client: geth
+    cl-client: ethlambda
+  inputs:
+    el-client: '"geth"'
+    cl-client: '"ethlambda"'
+    config: >-
+      {
+        "network": "hoodi",
+        "consensus": {
+          "syncType": "checkpoint",
+          "nodeType": "fullnode",
+          "images": {
+            "ethlambda": "ghcr.io/lambdaclass/ethlambda:latest"
+          }
+        },
+        "execution": {
+          "images": {
+            "geth": "ethereum/client-go:stable"
+          }
+        }
+      }

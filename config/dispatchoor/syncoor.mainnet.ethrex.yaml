@@ -190,3 +190,35 @@
           }
         }
       }
+
+- id: sync-test-mainnet-ethrex-ethlambda
+  name: Sync Test (Mainnet) - ethrex/ethlambda
+  owner: ethpandaops
+  repo: syncoor-tests
+  workflow_id: syncoor.yaml
+  ref: master
+  labels:
+    network: mainnet
+    el-client: ethrex
+    cl-client: ethlambda
+  inputs:
+    runs-on: '{"group": "synctest", "labels": "Disk4TB"}'
+    el-client: '"ethrex"'
+    cl-client: '"ethlambda"'
+    config: >-
+      {
+        "network": "mainnet",
+        "consensus": {
+          "syncType": "checkpoint",
+          "nodeType": "fullnode",
+          "checkpointSyncURL": "https://mainnet-checkpoint-sync.attestant.io",
+          "images": {
+            "ethlambda": "ghcr.io/lambdaclass/ethlambda:latest"
+          }
+        },
+        "execution": {
+          "images": {
+            "ethrex": "ghcr.io/lambdaclass/ethrex:latest"
+          }
+        }
+      }

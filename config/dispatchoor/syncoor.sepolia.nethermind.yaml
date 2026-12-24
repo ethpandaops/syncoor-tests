@@ -178,3 +178,33 @@
           }
         }
       }
+
+- id: sync-test-sepolia-nethermind-ethlambda
+  name: Sync Test (Sepolia) - nethermind/ethlambda
+  owner: ethpandaops
+  repo: syncoor-tests
+  workflow_id: syncoor.yaml
+  ref: master
+  labels:
+    network: sepolia
+    el-client: nethermind
+    cl-client: ethlambda
+  inputs:
+    el-client: '"nethermind"'
+    cl-client: '"ethlambda"'
+    config: >-
+      {
+        "network": "sepolia",
+        "consensus": {
+          "syncType": "checkpoint",
+          "nodeType": "fullnode",
+          "images": {
+            "ethlambda": "ghcr.io/lambdaclass/ethlambda:latest"
+          }
+        },
+        "execution": {
+          "images": {
+            "nethermind": "nethermind/nethermind:latest"
+          }
+        }
+      }

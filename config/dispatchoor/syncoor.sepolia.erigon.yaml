@@ -178,3 +178,33 @@
           }
         }
       }
+
+- id: sync-test-sepolia-erigon-ethlambda
+  name: Sync Test (Sepolia) - erigon/ethlambda
+  owner: ethpandaops
+  repo: syncoor-tests
+  workflow_id: syncoor.yaml
+  ref: master
+  labels:
+    network: sepolia
+    el-client: erigon
+    cl-client: ethlambda
+  inputs:
+    el-client: '"erigon"'
+    cl-client: '"ethlambda"'
+    config: >-
+      {
+        "network": "sepolia",
+        "consensus": {
+          "syncType": "checkpoint",
+          "nodeType": "fullnode",
+          "images": {
+            "ethlambda": "ghcr.io/lambdaclass/ethlambda:latest"
+          }
+        },
+        "execution": {
+          "images": {
+            "erigon": "erigontech/erigon:latest"
+          }
+        }
+      }

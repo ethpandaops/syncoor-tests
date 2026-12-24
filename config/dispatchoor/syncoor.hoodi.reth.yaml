@@ -178,3 +178,33 @@
           }
         }
       }
+
+- id: sync-test-hoodi-reth-ethlambda
+  name: Sync Test (Hoodi) - reth/ethlambda
+  owner: ethpandaops
+  repo: syncoor-tests
+  workflow_id: syncoor.yaml
+  ref: master
+  labels:
+    network: hoodi
+    el-client: reth
+    cl-client: ethlambda
+  inputs:
+    el-client: '"reth"'
+    cl-client: '"ethlambda"'
+    config: >-
+      {
+        "network": "hoodi",
+        "consensus": {
+          "syncType": "checkpoint",
+          "nodeType": "fullnode",
+          "images": {
+            "ethlambda": "ghcr.io/lambdaclass/ethlambda:latest"
+          }
+        },
+        "execution": {
+          "images": {
+            "reth": "ghcr.io/paradigmxyz/reth:latest"
+          }
+        }
+      }
